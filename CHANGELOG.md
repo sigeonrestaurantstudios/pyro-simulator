@@ -1,0 +1,17 @@
+# Changelog
+
+## Beyond Midnight (December 2026)
+
+### Added
+
+- **2027 Fireworks Pack** in its own shop tab, with rockets, cakes, fountains, firecrackers, candles, wheels, shells and burning signs made for the new year.
+- **Happy New Year 2027**, a new firework show with a midnight countdown.
+- **Space Pencil**, an F5 cake that draws a sky full of planets. The sky stays for two minutes, then fades out piece by piece.
+- **Holidays with crowds:** New Year's Eve, Chinese New Year, Canada Day, Independence Day, Bastille Day, Diwali and Bonfire Night. Set the date in the settings to celebrate one.
+- **Phone and tablet support:** touch controls, a choice of device at the start, and menus that fit every screen size, sideways or upright.
+
+### Changed
+
+- Firework labels are redesigned, with more detailed and more realistic printing.
+- Effects in the 2027 pack are now clearly different from each other.
+- Numbers and words now form the way they do in real fireworks, with stars bursting outward into place.
