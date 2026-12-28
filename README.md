@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://sigeonrestaurantstudios.github.io/pyro-simulator/"><b>▶ Play now</b></a> ·
+  <a href="https://sigeon-restaurant-studios.itch.io/pyro-simulator">itch.io page</a> ·
   <a href="CHANGELOG.md">What's new</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#run-it-yourself">Run it yourself</a>
@@ -91,11 +92,16 @@ You need an internet connection, because the 3D library and the fonts load from 
 | `index.html` | The complete game |
 | `images/` | Pictures used on this page |
 | `CHANGELOG.md` | What changed in each update |
+| `LICENSE` | The licence, GNU AGPL v3 |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Problems and ideas
 
 Open an [issue](https://github.com/sigeonrestaurantstudios/pyro-simulator/issues). For a bug, please say which device and browser you use, which place you were in, and what you did just before it happened.
+
+## Licence
+
+Pyro Simulator is free software under the [GNU Affero General Public License v3.0](LICENSE). You may use, change and share it. If you share a changed version, or run one online for others, you must make its source code available under the same licence.
 
 ## Credits
 
