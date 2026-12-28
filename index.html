@@ -160,6 +160,7 @@ kbd{font-family:var(--cond);font-weight:600;background:rgba(255,255,255,.09);bor
 .navb{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:7px 10px;border-radius:7px;font-size:14px;color:rgba(244,237,228,.85)}
 .navb:hover{background:var(--panel2)}
 .navb.on{background:rgba(255,122,26,.16);color:#fff}
+.navb .ns{display:none}
 .navb .cnt{margin-left:auto;font-family:var(--cond);color:var(--mute);font-size:12px}
 .grid{flex:1;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content;min-width:0}
 .card{border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
@@ -305,6 +306,12 @@ kbd{font-family:var(--cond);font-weight:600;background:rgba(255,255,255,.09);bor
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 #bmhint{position:absolute;left:50%;top:60%;transform:translateX(-50%);background:rgba(10,4,4,.8);border:1px solid rgba(255,60,40,.4);padding:8px 14px;border-radius:7px;font-family:var(--cond);letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 #vaninfo{color:#ff7a6a}
+#vanmark{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:1px;font-family:var(--cond);line-height:1.1;text-align:center;color:#fff;text-shadow:0 1px 4px #000,0 0 2px #000;white-space:nowrap;will-change:transform}
+#vanmark.hidden{display:none}
+#vanmark b{font-size:13px;font-weight:700;letter-spacing:.06em;color:#ff8a7a}#vanmark span{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#vanmark i{order:3;width:16px;height:16px;margin-top:3px;background:#ff3b2a;clip-path:polygon(0 15%,100% 15%,50% 100%);filter:none}
+#vanmark[data-a=left] i,#vanmark[data-a=right] i,#vanmark[data-a=up] i{order:0;width:24px;height:24px;margin:0 0 3px}
+#vanmark[data-a=left] i{transform:rotate(90deg)}#vanmark[data-a=right] i{transform:rotate(-90deg)}#vanmark[data-a=up] i{transform:rotate(180deg)}
 .bmcrazy{display:inline-block;font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.12em;color:#fff;background:linear-gradient(90deg,#ff2a1a,#ff8a00);padding:2px 7px;border-radius:4px;animation:blink 0.8s steps(2) infinite}
 /* editor pro + kit */
 .ed-lanes{top:38px!important}
@@ -457,8 +464,16 @@ body.touch.narrow #pnl-shop .sub{display:none}body.touch.narrow #shopsearch{flex
 body.touch.narrow .shoptabs{padding:8px 8px 0}body.touch.narrow .shoptabs button{flex:1 1 auto;font-size:17px;padding:9px 8px 7px;white-space:normal;line-height:1}
 body.touch.narrow .packhero{padding:12px 14px}body.touch.narrow .packhero>b{font-size:52px}
 body.touch.narrow.portrait .shopwrap,body.touch.short .shopwrap{flex-direction:column}
-body.touch.narrow.portrait .shopnav,body.touch.short .shopnav{width:auto;display:flex;gap:6px;align-items:center;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;padding:7px 10px;scrollbar-width:none}
-body.touch.narrow.portrait .shopnav h5,body.touch.short .shopnav h5{margin:0 2px 0 8px;white-space:nowrap;letter-spacing:.06em}
+body.touch.narrow.portrait .shopnav,body.touch.short .shopnav{width:auto;border-right:0;border-bottom:1px solid var(--line);overflow:hidden;padding:7px 10px}
+/* every category stays in view, short names only; the hardware types scroll sideways and fade out at the edge */
+body.touch.narrow.portrait .navcats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-bottom:7px}
+body.touch.short .shopnav{display:flex;gap:12px}body.touch.short .navcats{display:flex;gap:5px;flex:none}
+body.touch.narrow.portrait .navcats h5,body.touch.short .navcats h5,body.touch.narrow.portrait .navcats .nl,body.touch.short .navcats .nl{display:none}
+body.touch.narrow.portrait .navcats .ns,body.touch.short .navcats .ns{display:inline;font-weight:700;line-height:1.35}
+body.touch.narrow.portrait .navcats .navb{flex-direction:column;justify-content:center;gap:2px;padding:5px 2px;min-height:48px}body.touch.narrow.portrait .navcats .cnt{margin:0}
+body.touch.short .navcats .navb{padding:4px 9px;gap:6px}
+body.touch.narrow.portrait .navhw,body.touch.short .navhw{display:flex;gap:6px;align-items:center;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-right:34px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+body.touch.narrow.portrait .shopnav h5,body.touch.short .shopnav h5{margin:0 2px 0 2px;white-space:nowrap;letter-spacing:.06em}
 body.touch.narrow.portrait .navb,body.touch.short .navb{width:auto;flex:none;white-space:nowrap;border:1px solid var(--line);min-height:40px}
 body.touch.narrow .grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));padding:10px}
 body.touch.narrow .invrow{flex-wrap:wrap}body.touch.narrow .invrow .t{flex:1 1 140px}
@@ -535,6 +550,7 @@ body.edm #coach{width:min(340px,calc(100vw - 16px));max-height:60dvh;overflow:au
   <div id="warning" class="hidden"></div>
   <div id="armed" class="hidden">&#9679; MODULE ARMED</div>
   <div id="clicktoplay" class="hidden">Click to look around</div>
+  <div id="vanmark" class="hidden" aria-hidden="true"><i></i><b>Dealer</b><span></span></div>
   <div id="bmhint" class="hidden"><kbd>E</kbd> Talk to the dealer</div>
 </div>
 <div id="tlook" class="hidden"></div>
@@ -752,7 +768,7 @@ function saveStore(key, obj) { try { localStorage.setItem(key, JSON.stringify(ob
 
 const GFX_DEFAULT = { preset: 'high', resScale: 1, shadows: true, shadowRes: 2048, ssr: true, ssrSteps: 40, ssrIntensity: 0.9,
   bloom: true, bloomStrength: 0.9, particles: 1, smoke: true, grassDensity: 1, fireLights: true, fov: 75, showFps: true };
-const GAME_DEFAULT = { date: '', holidays: true, hCrowd: 350, hIntensity: 100, npcF1: true, npcF2: true, npcF3: true, npcF4: true, npcF5: false, npcBM: false, soundProtect: false, f5: false, realSound: true, realism: true, destruction: false, buildStrength: 100, accidents: true, accItem: true, accLegal: false, accDud: 10, accFlowerpot: 10, accErratic: 40, accInstant: 4, accTip: 6, accChain: 5, time: 21.5, cycle: false, daySpeed: 20, grassFire: true, treeFire: true, objectSpread: true,
+const GAME_DEFAULT = { date: '', holidays: true, hCrowd: 350, hIntensity: 100, npcF1: true, npcF2: true, npcF3: true, npcF4: true, npcF5: false, npcBM: false, dealerMark: true, soundProtect: false, f5: false, realSound: true, realism: true, destruction: false, buildStrength: 100, accidents: true, accItem: true, accLegal: false, accDud: 10, accFlowerpot: 10, accErratic: 40, accInstant: 4, accTip: 6, accChain: 5, time: 21.5, cycle: false, daySpeed: 20, grassFire: true, treeFire: true, objectSpread: true,
   wind: 2.5, windDir: 60, soundDelay: true, safety: true, platform: '', touchSize: 1, master: 0.8, sfx: 1, ambience: 0.6, sens: 1, invertY: false };
 const PRESETS = {
   low:    { resScale: 0.6, shadows: false, shadowRes: 1024, ssr: false, ssrSteps: 16, bloom: true, bloomStrength: 0.75, particles: 0.45, smoke: true, grassDensity: 0.3, fireLights: false },
@@ -5330,6 +5346,11 @@ const BlackMarket = {
     box(0.05, 1.7, 1.5, paint, 1.06, 1.45, -1.9); // door slid back
     for (const [x, z] of [[-0.95, 1.6], [0.95, 1.6], [-0.95, -1.4], [0.95, -1.4]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 16).rotateZ(Math.PI / 2), tyre); w.position.set(x, 0.38, z); w.castShadow = true; g.add(w); }
     for (const x of [-0.85, 0.85]) { box(0.18, 0.1, 0.05, this.hazard, x, 1.0, 2.52); box(0.18, 0.1, 0.05, this.hazard, x, 1.0, -2.32); }
+    // red neon round the door, along the roof on both sides, and a lamp on top: the van can be spotted at night from any side
+    const neon = new THREE.MeshStandardMaterial({ color: 0x300505, emissive: 0xff2a1c, emissiveIntensity: 3.2 });
+    box(0.05, 0.05, 1.7, neon, 1.09, 2.3, -0.3).castShadow = false; for (const z of [-1.13, 0.53]) box(0.05, 1.65, 0.05, neon, 1.09, 1.47, z).castShadow = false;
+    for (const x of [-1.0, 1.0]) box(0.05, 0.05, 3.3, neon, x, 2.42, -0.6).castShadow = false;
+    box(0.34, 0.2, 0.34, this.hazard, 0, 2.52, 0.5).castShadow = false;
     // crates of contraband by the door
     const crateM = new THREE.MeshStandardMaterial({ map: Tex.crate(), roughness: 0.85 });
     const cardM = new THREE.MeshStandardMaterial({ map: Tex.cardboard(), roughness: 0.9 });
@@ -5344,7 +5365,7 @@ const BlackMarket = {
     part(new THREE.SphereGeometry(0.17, 12, 10, 0, TAU, 0, Math.PI * 0.62), hood, 0, 1.64, -0.02);
     for (const x of [-0.24, 0.24]) part(new THREE.CylinderGeometry(0.055, 0.05, 0.6, 8), hood, x, 1.1, 0.05);
     this.dealer = d;
-    this.light = new THREE.PointLight(0xff3322, 2.5, 7, 2); this.light.position.set(0.6, 1.6, -0.4); g.add(this.light);
+    this.light = new THREE.PointLight(0xff5a3c, 14, 15, 2); this.light.position.set(1.9, 2.1, 0.2); g.add(this.light);
     scene.add(g); World.group.add(g); this.van = g;
     g.updateMatrixWorld(true);
     this.pos.copy(d.getWorldPosition(V3()));
@@ -5366,7 +5387,8 @@ const BlackMarket = {
     if (!this.van) return;
     this.restockT -= dt; if (this.restockT <= 0) this.restock();
     this.hazard.emissiveIntensity = Math.sin(time * 5) > 0 ? 3 : 0;
-    this.light.intensity = 2 + Math.sin(time * 3.1) * 0.6;
+    this.light.intensity = 14 + Math.sin(time * 3.1) * 2;
+    this.mark();
     if (Game.state === 'play') {
       // the dealer keeps an eye on you
       const lp = this.dealer.getWorldPosition(_v), want = Math.atan2(Player.pos.x - lp.x, Player.pos.z - lp.z) - this.van.rotation.y;
@@ -5378,6 +5400,22 @@ const BlackMarket = {
       $('#vaninfo').textContent = d > 6 ? `Dealer van ${Math.round(d)} m ${comp}` : 'Dealer van here';
       if (this.open) $('#bmrestock').textContent = `New stock in ${Math.floor(this.restockT / 60)}:${String(Math.floor(this.restockT % 60)).padStart(2, '0')}`;
     }
+  },
+  // on-screen marker: sits over the van when it is in view, otherwise waits at the edge you have to turn towards
+  mark() {
+    const el = $('#vanmark'), d = Player.pos.distanceTo(this.pos), on = GAME.dealerMark && Game.state === 'play' && !Game.paused && !UI.panel && !Show.data && d > 6;
+    if (el.classList.contains('hidden') === on) el.classList.toggle('hidden', !on);
+    if (!on) return;
+    camera.updateMatrixWorld();
+    const v = this._mv || (this._mv = V3()), W = innerWidth, H = innerHeight, mx = Touch.on ? 46 : 60, top = Touch.on ? 128 : 90, bot = H * 0.6;
+    v.set(this.van.position.x, this.van.position.y + 3.4, this.van.position.z).applyMatrix4(camera.matrixWorldInverse);
+    const f = H / 2 / Math.tan(camera.fov * Math.PI / 360), ahead = v.z < -0.1, px = W / 2 + v.x / Math.max(0.1, -v.z) * f, py = H / 2 - v.y / Math.max(0.1, -v.z) * f;
+    let x, y, a = 'at';
+    if (!ahead || px < mx || px > W - mx) { a = v.x < 0 ? 'left' : 'right'; x = v.x < 0 ? mx : W - mx; y = clamp(H * (H < 520 ? 0.52 : 0.42), Math.min(top, bot), bot); }
+    else { x = px; y = clamp(py, top, bot); if (py > bot + 4) a = 'down'; else if (py < top - 4) a = 'up'; }
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+    if (el.dataset.a !== a) el.dataset.a = a;
+    const t = Math.round(d) + ' m'; if (el.lastElementChild.textContent !== t) el.lastElementChild.textContent = t;
   },
   show() {
     this.open = true; this.render();
@@ -5801,13 +5839,15 @@ const UI = {
       { k: 'holidays', l: 'Holiday celebrations', d: 'Chinese New Year, Canada Day, July 4th, Bastille Day, Diwali, Bonfire Night and New Year: big crowds turn up and celebrate with fireworks', t: 'tog' },
       { k: 'hCrowd', l: 'Crowd size', d: 'People who come to watch (plus about one in nine setting off fireworks)', t: 'range', min: 100, max: 800, st: 50, f: v => v + ' people' },
       { k: 'hIntensity', l: 'Firework intensity', d: 'How often the NPCs set fireworks off', t: 'range', min: 25, max: 300, st: 25, f: v => v + '%' },
-      { s: 'Categories NPCs can use' },
+      { s: 'Black Market Dealer' },
+      { k: 'dealerMark', l: 'Show the way to the dealer', d: 'A red marker that points to the dealer\'s van. The van is parked on every map, with this on or off.', t: 'tog' },
+      { s: 'What the holiday crowd can use' },
       { k: 'npcF1', l: 'F1', d: 'Very low hazard: fountains, cones, crackling items', t: 'tog' },
       { k: 'npcF2', l: 'F2', d: 'Low hazard: garden fireworks, small cakes and rockets', t: 'tog' },
       { k: 'npcF3', l: 'F3', d: 'Medium hazard: big cakes, rockets, mines', t: 'tog' },
       { k: 'npcF4', l: 'F4', d: 'Professional: aerial shells, racks, finales', t: 'tog' },
-      { k: 'npcF5', l: 'F5', d: 'Custom category: machine cakes and giant shells (needs Enable F5)', t: 'tog' },
-      { k: 'npcBM', l: 'Black market', d: 'Unregistered fireworks from the dealer van, with their accident risks', t: 'tog' },
+      { k: 'npcF5', l: 'F5', d: 'Custom category: machine cakes and giant shells. Only for the holiday crowd, and only while Enable F5 (under Custom Category) is on. For your own shop, use Enable F5.', t: 'tog' },
+      { k: 'npcBM', l: 'Dealer fireworks', d: 'Lets the holiday crowd set off black market fireworks, with their accident risks. This does not switch the dealer on or off.', t: 'tog' },
       { s: 'Fire' }, { k: 'grassFire', l: 'Grass fire', d: 'Grass ignites and spreads', t: 'tog' }, { k: 'treeFire', l: 'Tree fire', d: 'Trees ignite and spread', t: 'tog' },
       { k: 'objectSpread', l: 'Fire spreads between objects', t: 'tog' },
       { s: 'Destruction' },
@@ -5890,11 +5930,11 @@ const UI = {
     const cnt = f => PRODUCTS.filter(p => !p.black && !p.hidden && f5ok(p) && (this.shopTab !== 'y27' || p.y27) && f(p)).length, tot = f => PRODUCTS.filter(p => !p.black && !p.hidden && f5ok(p) && f(p)).length;
     document.querySelectorAll('[data-stab]').forEach(b => { b.classList.toggle('on', b.dataset.stab === this.shopTab); b.querySelector('span').textContent = tot(p => b.dataset.stab === 'all' || p.y27); });
     $('#news27n').textContent = tot(p => p.y27);
-    let h = `<h5>Category</h5><button class="navb" data-cat="all">All products<span class="cnt">${cnt(() => true)}</span></button>`;
-    for (const c of (GAME.f5 ? ['F1', 'F2', 'F3', 'F4', 'F5'] : ['F1', 'F2', 'F3', 'F4'])) h += `<button class="navb" data-cat="${c}"><span class="cat ${c}">${c}</span>${CAT_INFO[c].label.split('· ')[1]}<span class="cnt">${cnt(p => p.cat === c)}</span></button>`;
-    h += `<h5>Hardware</h5><button class="navb" data-grp="all">All types</button>`;
+    let h = `<div class="navcats"><h5>Category</h5><button class="navb" data-cat="all" aria-label="All products"><span class="nl">All products</span><span class="ns">All</span><span class="cnt">${cnt(() => true)}</span></button>`;
+    for (const c of (GAME.f5 ? ['F1', 'F2', 'F3', 'F4', 'F5'] : ['F1', 'F2', 'F3', 'F4'])) h += `<button class="navb" data-cat="${c}" aria-label="${c} ${CAT_INFO[c].label.split('· ')[1]}"><span class="cat ${c}">${c}</span><span class="nl">${CAT_INFO[c].label.split('· ')[1]}</span><span class="cnt">${cnt(p => p.cat === c)}</span></button>`;
+    h += `</div><div class="navhw"><h5>Hardware</h5><button class="navb" data-grp="all">All types</button>`;
     for (const g of GROUP_ORDER) if (cnt(p => p.group === g)) h += `<button class="navb" data-grp="${g}">${g}<span class="cnt">${cnt(p => p.group === g)}</span></button>`;
-    const nav = $('#shopnav'); nav.innerHTML = h;
+    const nav = $('#shopnav'); nav.innerHTML = h + '</div>';
     nav.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { this.shopCat = b.dataset.cat; this.renderShop(); });
     nav.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { this.shopGroup = b.dataset.grp; this.renderShop(); });
   },
@@ -6029,7 +6069,7 @@ const UI = {
 // ================= THE PANDEMIC: an ultra-gigantic black-market shell with its own cutscene =================
 // Sequence: fuse -> cinematic -> lift (2 s) -> 9 s climb to ~420 m -> gigantic break -> 45 spreading secondary
 // bursts -> ground shockwave (destroys things when Destruction is on) -> burning debris rain -> fallout cloud.
-const PANDEMIC_ID = 'bm_pandemic';
+const PANDEMIC_ID = 'bm_pandemic'; TYPE_NAME.pandemic = 'Aerial Shell';
 (() => {
   const p = { id: PANDEMIC_ID, name: 'The Pandemic', type: 'pandemic', cat: 'F4', black: true, special: true, brand: 'UNKNOWN ORIGIN', nem: 0, safety: 800, fuse: 10, wrap: '#0b1a08',
     colors: ['green', 'red', 'gold'], seq: [E('nishiki', 'gold'), E('peony', 'green', 'crackle')], bm: { dud: 0, flowerpot: 0, instant: 0, tip: 0, chain: 0, fuse: [10, 10] },
@@ -9429,7 +9469,7 @@ const Game = {
     $('#mapname').textContent = World.map.name;
     UI.renderHotbar(); UI.refreshCounts(); UI.refreshFiring();
     UI.toast('Slot 1 is the torch. Hold left click on a fuse to light it.');
-    Timers.later(4, () => UI.toast('Word is a dealer parked a van nearby. Follow the red marker, top right.'));
+    Timers.later(4, () => UI.toast('Word is a dealer parked a van nearby. Follow the red marker.'));
     this.lock();
   },
   lock() {

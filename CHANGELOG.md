@@ -1,5 +1,13 @@
 # Changelog
 
+## Beyond Midnight, fixes (28 December 2026)
+
+- **Shop on phones:** all categories, F5 included, are now visible at once. F5 used to sit past the edge of the screen.
+- **Dealer marker:** a red marker with the distance now shows where the black market dealer is, and an arrow tells you which way to turn. You can switch it off in Game & Time Settings.
+- The dealer's van has red neon and a brighter lamp, so it can be seen at night.
+- The holiday crowd settings now say clearly that they only affect the crowd.
+- Fixed "undefined" showing as the type of The Pandemic.
+
 ## Beyond Midnight (December 2026)
 
 ### Added
