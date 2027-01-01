@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.0.2 (1 January 2027)
+
+- **F5 is always in the shop.** When it is off, tap it to turn it on. Before, the button was missing until the right setting was switched on.
+- Switching on F5 for the holiday crowd now switches on F5 in your shop too.
+- Enable F5 is now near the top of Game & Time Settings.
+- F5 is no longer cut off on a sideways phone when Computer is chosen.
+- The main menu shows the version number.
+
 ## Beyond Midnight, fixes (28 December 2026)
 
 - **Shop on phones:** all categories, F5 included, are now visible at once. F5 used to sit past the edge of the screen.

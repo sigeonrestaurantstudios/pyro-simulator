@@ -161,6 +161,9 @@ kbd{font-family:var(--cond);font-weight:600;background:rgba(255,255,255,.09);bor
 .navb:hover{background:var(--panel2)}
 .navb.on{background:rgba(255,122,26,.16);color:#fff}
 .navb .ns{display:none}
+.navb.off{border:1px dashed rgba(255,194,120,.55)!important}.navb.off .cat{opacity:.6}.navb.off .cnt{color:var(--ember2);font-weight:600}
+/* a low window without touch controls: two categories a row, so F5 is not cut off */
+@media (max-height:560px){body:not(.touch) .navcats{display:grid;grid-template-columns:1fr 1fr;gap:3px}body:not(.touch) .navcats h5{grid-column:1/-1;margin:2px 8px}body:not(.touch) .navcats .nl{display:none}body:not(.touch) .navcats .ns{display:inline}body:not(.touch) .navcats .navb{padding:6px 7px}}
 .navb .cnt{margin-left:auto;font-family:var(--cond);color:var(--mute);font-size:12px}
 .grid{flex:1;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content;min-width:0}
 .card{border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
@@ -579,7 +582,7 @@ body.edm #coach{width:min(340px,calc(100vw - 16px));max-height:60dvh;overflow:au
       <button class="mbtn" data-go="game">Game &amp; Time Settings</button>
       <button class="mbtn" data-go="controls">Controls</button>
     </nav>
-    <div class="foot">European categories F1 to F4, from party snaps to 12&Prime; display shells, every hardware type in every category, plus the made-up F5 for those who switch it on. Everything in the shop is free. Light the fuse and stand back.</div>
+    <div class="foot">European categories F1 to F4, from party snaps to 12&Prime; display shells, every hardware type in every category, plus the made-up F5 for those who switch it on. Everything in the shop is free. Light the fuse and stand back. <b>Version 1.0.2</b></div>
   </div>
 </section>
 
@@ -5830,6 +5833,8 @@ const UI = {
     ];
     const M = [
       { s: 'Platform' }, { k: 'platform', l: 'Playing on', d: 'Phone and tablet show touch controls and larger buttons', t: 'select', o: ['computer', 'phone', 'tablet'] }, { k: 'touchSize', l: 'Touch button size', d: 'Only for phone and tablet', t: 'range', min: 0.75, max: 1.4, st: 0.05, f: v => Math.round(v * 100) + '%' },
+      { s: 'F5 Fireworks' },
+      { k: 'f5', l: 'Enable F5', d: 'A made-up category beyond F4: machine cakes, 16–24″ shells and the most extreme fireworks, for your shop and the show editor. You can also switch it on with the F5 button in the shop.', t: 'tog' },
       { s: 'Day / Night' }, { k: 'time', l: 'Clock', d: 'Time of day', t: 'range', min: 0, max: 23.95, st: 0.05, f: fmtT },
       { b: [['Dawn', 6], ['Noon', 12.5], ['Sunset', 18.6], ['Night', 22], ['Midnight', 0.2]] },
       { k: 'cycle', l: 'Day/night cycle', d: 'Let the clock run', t: 'tog' },
@@ -5846,7 +5851,7 @@ const UI = {
       { k: 'npcF2', l: 'F2', d: 'Low hazard: garden fireworks, small cakes and rockets', t: 'tog' },
       { k: 'npcF3', l: 'F3', d: 'Medium hazard: big cakes, rockets, mines', t: 'tog' },
       { k: 'npcF4', l: 'F4', d: 'Professional: aerial shells, racks, finales', t: 'tog' },
-      { k: 'npcF5', l: 'F5', d: 'Custom category: machine cakes and giant shells. Only for the holiday crowd, and only while Enable F5 (under Custom Category) is on. For your own shop, use Enable F5.', t: 'tog' },
+      { k: 'npcF5', l: 'F5', d: 'Custom category: machine cakes and giant shells. Switching this on also switches on F5 in your shop.', t: 'tog' },
       { k: 'npcBM', l: 'Dealer fireworks', d: 'Lets the holiday crowd set off black market fireworks, with their accident risks. This does not switch the dealer on or off.', t: 'tog' },
       { s: 'Fire' }, { k: 'grassFire', l: 'Grass fire', d: 'Grass ignites and spreads', t: 'tog' }, { k: 'treeFire', l: 'Tree fire', d: 'Trees ignite and spread', t: 'tog' },
       { k: 'objectSpread', l: 'Fire spreads between objects', t: 'tog' },
@@ -5864,8 +5869,6 @@ const UI = {
       { k: 'accTip', l: 'Tip-over chance', d: 'Cakes, mortars and fountains fall over and fire sideways', t: 'range', min: 0, max: 100, st: 1, f: v => v + '%' },
       { k: 'accErratic', l: 'Erratic flight chance', d: 'Rockets and saucers wander off course', t: 'range', min: 0, max: 100, st: 1, f: v => v + '%' },
       { k: 'accChain', l: 'Chain detonation chance', d: 'Sets off fireworks and objects close by', t: 'range', min: 0, max: 100, st: 1, f: v => v + '%' },
-      { s: 'Custom Category' },
-      { k: 'f5', l: 'Enable F5', d: 'A made-up category beyond F4: machine cakes, 16–24″ shells and the most extreme fireworks. Shows up in the shop and editor when on.', t: 'tog' },
       { s: 'Realism' },
       { k: 'realSound', l: 'Realistic firework sounds', d: 'Redesigned sound engine: shock-wave cracks, deep booms, air absorption over distance, echoes off buildings and hills, Doppler whistles', t: 'tog' },
       { k: 'realism', l: 'Enhanced realism', d: 'Wind gusts, shells drift and slow in the air, fuse-time variation, eye adaptation to bright bursts, falling shell casings, scorch marks', t: 'tog' }, { k: 'soundDelay', l: 'Speed-of-sound delay', d: 'Bangs arrive after the flash (343 m/s)', t: 'tog' }, { k: 'safety', l: 'Safety distance warnings', t: 'tog' },
@@ -5874,7 +5877,10 @@ const UI = {
       { k: 'sens', l: 'Look sensitivity', t: 'range', min: 0.2, max: 3, st: 0.05, f: v => v.toFixed(2) }, { k: 'invertY', l: 'Invert Y', t: 'tog' },
     ];
     this.renderRows($('#gfxrows'), G, GFX, () => { saveStore('pyrosim.gfx', GFX); applyGfx(); }, k => { if (k === 'preset') { Object.assign(GFX, PRESETS[GFX.preset]); saveStore('pyrosim.gfx', GFX); applyGfx(true); this.buildSettings(); } });
-    this.renderRows($('#gamerows'), M, GAME, () => { saveStore('pyrosim.game', GAME); applyGame(); });
+    this.renderRows($('#gamerows'), M, GAME, k => {
+      if (k === 'npcF5' && GAME.npcF5 && !GAME.f5) { GAME.f5 = true; const b = $('#set-f5'); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', true); } } // one F5 switch must never leave the other one off
+      saveStore('pyrosim.game', GAME); applyGame();
+    });
   },
   renderRows(el, defs, obj, onChange, onKey) {
     el.innerHTML = '';
@@ -5931,11 +5937,11 @@ const UI = {
     document.querySelectorAll('[data-stab]').forEach(b => { b.classList.toggle('on', b.dataset.stab === this.shopTab); b.querySelector('span').textContent = tot(p => b.dataset.stab === 'all' || p.y27); });
     $('#news27n').textContent = tot(p => p.y27);
     let h = `<div class="navcats"><h5>Category</h5><button class="navb" data-cat="all" aria-label="All products"><span class="nl">All products</span><span class="ns">All</span><span class="cnt">${cnt(() => true)}</span></button>`;
-    for (const c of (GAME.f5 ? ['F1', 'F2', 'F3', 'F4', 'F5'] : ['F1', 'F2', 'F3', 'F4'])) h += `<button class="navb" data-cat="${c}" aria-label="${c} ${CAT_INFO[c].label.split('· ')[1]}"><span class="cat ${c}">${c}</span><span class="nl">${CAT_INFO[c].label.split('· ')[1]}</span><span class="cnt">${cnt(p => p.cat === c)}</span></button>`;
+    for (const c of ['F1', 'F2', 'F3', 'F4', 'F5']) h += `<button class="navb${c === 'F5' && !GAME.f5 ? ' off' : ''}" data-cat="${c}" aria-label="${c} ${CAT_INFO[c].label.split('· ')[1]}"><span class="cat ${c}">${c}</span><span class="nl">${CAT_INFO[c].label.split('· ')[1]}</span><span class="cnt">${c === 'F5' && !GAME.f5 ? 'Turn on' : cnt(p => p.cat === c)}</span></button>`;
     h += `</div><div class="navhw"><h5>Hardware</h5><button class="navb" data-grp="all">All types</button>`;
     for (const g of GROUP_ORDER) if (cnt(p => p.group === g)) h += `<button class="navb" data-grp="${g}">${g}<span class="cnt">${cnt(p => p.group === g)}</span></button>`;
     const nav = $('#shopnav'); nav.innerHTML = h + '</div>';
-    nav.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { this.shopCat = b.dataset.cat; this.renderShop(); });
+    nav.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { this.shopCat = b.dataset.cat; if (b.dataset.cat === 'F5' && !GAME.f5) { GAME.f5 = true; saveStore('pyrosim.game', GAME); applyGame(); this.buildSettings(); } this.renderShop(); });
     nav.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { this.shopGroup = b.dataset.grp; this.renderShop(); });
   },
   renderShop() {

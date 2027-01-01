@@ -49,7 +49,7 @@ The full list is in the [changelog](CHANGELOG.md).
 - **Your night, your rules:** set the date and time, and turn accidents, fire spread, destruction and holidays on or off.
 - **Graphics from Low to Ultra**, with ray-marched reflections, shadows and bloom.
 
-> F5 fireworks, including Space Pencil, are off at first. Turn them on in the Game & Time settings.
+> F5 fireworks, including Space Pencil, are off at first. Tap F5 in the shop to turn them on.
 
 ![Fireworks fill the sky in the finale of the Happy New Year 2027 show](images/show-finale.jpg)
 
